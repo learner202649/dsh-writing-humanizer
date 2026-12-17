@@ -1,0 +1,59 @@
+{
+  "name": "dsh-writing-humanizer",
+  "version": "0.1.0",
+  "description": "Native DeepSeek Harness plugin: Chinese & English writing-humanizer skills plus a local, dependency-free writing audit tool.",
+  "homepage": "https://github.com/learner202649/dsh-writing-humanizer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/learner202649/dsh-writing-humanizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/learner202649/dsh-writing-humanizer/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./audit": "./src/audit.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "skills",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "writing",
+    "editing",
+    "humanizer",
+    "ai-slop"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "test:watch": "node --test --watch"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

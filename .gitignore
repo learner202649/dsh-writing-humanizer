@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local plugin-manager / DSH artifacts
+.dsh/
+.agents/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Python cache used by the optional upstream-sync helper
+__pycache__/
+*.pyc
+
+# Coverage and temporary files
+coverage/
+.tmp/

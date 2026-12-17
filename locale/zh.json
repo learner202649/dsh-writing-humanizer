@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "写作润色（去 AI 味）",
+    "description": "添加两个编辑技能 writing-humanizer-zh 和 writing-humanizer-en，以及写作筛查工具 writing_audit。可以让智能体润色草稿，或直接用 /writing-humanizer-zh、/writing-humanizer-en 调用。技能会清理套话、模板化句式和聊天残渣，同时保留事实与作者声音；中文版来自 op7418/Humanizer-zh，英文版来自 blader/humanizer（均为 MIT）。writing_audit 会按行标出候选 AI 文风词句、占位符和聊天残渣；它只是修改提示，不是 AI 检测器。审计在本地运行，不发网络请求、没有额外依赖。停用插件后其技能和工具会一并移除。"
+  }
+}

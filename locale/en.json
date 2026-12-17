@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Writing humanizer",
+    "description": "Adds two editing skills, writing-humanizer-zh and writing-humanizer-en, plus the writing_audit screening tool. Ask the agent to polish prose, or invoke /writing-humanizer-zh or /writing-humanizer-en directly. The skills remove stock phrasing and template habits while preserving facts and author voice; they are adapted from op7418/Humanizer-zh and blader/humanizer (MIT). writing_audit flags candidate AI-style phrases, placeholders and chatbot residue with line references; it is advisory, not an AI detector. The audit runs locally with no network calls or extra dependencies. Turning the plugin off removes its skills and tool."
+  }
+}

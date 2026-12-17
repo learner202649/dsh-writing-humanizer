@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/blader/humanizer",
+  "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+  "skillSha256": "41795a53aafb21502bae588421946df09a34ef40c637b798945688c9b3c63c00",
+  "bodySha256": "a12a587846d80febdd5bc64edc45f8f2b285d777d6eab8ff30c34ec315139be7",
+  "modification": "YAML frontmatter replaced for DSH registration; upstream body kept verbatim."
+}

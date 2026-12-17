@@ -1,0 +1,9 @@
+# Keep source and docs in LF across platforms so skill text, tests and diffs
+# behave the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary assets, if added later.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

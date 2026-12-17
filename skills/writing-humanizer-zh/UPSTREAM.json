@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/op7418/Humanizer-zh",
+  "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+  "skillSha256": "8efa08e0bcbac8e9a6d9e5438cbe4c1dc774af2f177c36d1c0d348d7a3756a9b",
+  "bodySha256": "ff5b0f5dd3617b29e11119cc8ae2c9e712dc98f841dfdf25076126a0ab81be6d",
+  "modification": "YAML frontmatter replaced for DSH registration; upstream body kept verbatim."
+}
