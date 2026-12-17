@@ -116,6 +116,18 @@ This confirms that the tool is reachable through DSH's real tool pipeline and
 executes against the installed plugin copy, not only against the local source
 import in tests.
 
+## GitHub publication
+
+- Repository: <https://github.com/learner202649/dsh-writing-humanizer> (public, default branch `main`).
+- Initial source commit: `a71d90159b1f8edab3c8aa010286dae4966aec8a`
+  (`feat: initial DSH writing humanizer plugin`), 33 files.
+- GitHub Actions run [49965837505](https://github.com/learner202649/dsh-writing-humanizer/actions/runs/49965837505):
+  both matrix jobs, `test (20.x)` and `test (24.x)`, completed with
+  `success`.
+- The follow-up commit restores the pure SPDX MIT text in `LICENSE` and
+  records this publication; it does not change plugin runtime code. The
+  annotated release tag `v0.1.0` marks the final release commit on `main`.
+
 ## Not visually verified in this environment
 
 - Rendered plugin icon in the Plugins page. The SVG is original, is 36×36 with
@@ -135,5 +147,5 @@ import in tests.
 
 ## Not yet performed
 
-- Push to GitHub, GitHub Actions run, release/tag, or npm publish.
+- npm publish.
 - Testing on macOS/Linux or on DSH versions other than `0.3.0-rc.3`.

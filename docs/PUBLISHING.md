@@ -3,6 +3,7 @@
 Publication status as of 2026-12-17 (Asia/Shanghai):
 
 - **GitHub:** <https://github.com/learner202649/dsh-writing-humanizer> — public, default branch `main`.
+- **Release tag:** `v0.1.0` (annotated tag on the release commit).
 - **npm:** not published yet.
 
 ## Repository metadata
