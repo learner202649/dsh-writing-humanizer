@@ -53,11 +53,57 @@ git commit -m "<focused change description>"
 git push origin main
 ```
 
-If publishing to npm later, verify the package name is available, run
-`npm publish` from a clean checkout, and check the tarball. Installing directly
-from the GitHub repository or a release archive with DSH's local plugin control
-is already supported and does not require npm. A GitHub release can be created
-from the version tag after CI is green.
+Installing directly from the GitHub repository or a release archive with DSH's
+local plugin control is already supported and does not require npm. A GitHub
+release can be created from the version tag after CI is green.
+
+## npm publication
+
+The unscoped name `dsh-writing-humanizer` was available on the public npm
+registry when checked on 2026-12-17. `npm pack --dry-run` and
+`npm publish --dry-run` both validate the 23-file payload (about 56 KB packed).
+The actual publish was not completed from the maintainer environment because
+that machine had no npm login (`npm whoami` returned `ENEEDAUTH`).
+
+### First publish (interactive account login)
+
+The first publish of a new package needs a logged-in npm account. Recent npm
+versions require interactive 2FA/passkey confirmation in the browser; a
+non-interactive agent or CI job cannot perform that first manual publish
+without an existing authenticated session.
+
+```sh
+cd dsh-writing-humanizer
+npm login --auth-type=web --registry=https://registry.npmjs.org/
+npm whoami --registry=https://registry.npmjs.org/
+npm test
+npm publish --access public --registry=https://registry.npmjs.org/
+```
+
+Complete the browser/passkey or authenticator prompt when npm asks for it. Do
+not paste npm tokens into chat, issues or repository files. If the unscoped
+name has become unavailable by the time you publish, use a scope you own (for
+example `@<owner>/dsh-writing-humanizer`) and update `package.json`,
+`cordis.patch.yml`, tests and docs consistently.
+
+After publishing, verify with:
+
+```sh
+npm view dsh-writing-humanizer@0.1.0 name version dist.tarball license repository
+```
+
+### Later releases: trusted publishing (OIDC)
+
+After the package exists on npm, configure a Trusted Publisher in the package's
+npm settings to allow token-free releases from GitHub Actions. Use the GitHub
+repository `learner202649/dsh-writing-humanizer` and the exact workflow
+filename you will use (for example `.github/workflows/publish-npm.yml`). The
+workflow needs `id-token: write` permission, npm CLI 11.5.1+ and Node 22.14+.
+npm's official guide: <https://docs.npmjs.com/trusted-publishers>.
+
+This repository currently contains the test workflow only. Add an npm release
+workflow after the first manual publish and after configuring its Trusted
+Publisher, so the OIDC path can be exercised and verified with a real release.
 
 ## Release verification record
 
