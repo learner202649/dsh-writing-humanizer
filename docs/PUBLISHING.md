@@ -3,7 +3,7 @@
 Publication status as of 2026-12-17 (Asia/Shanghai):
 
 - **GitHub:** <https://github.com/learner202649/dsh-writing-humanizer> — public, default branch `main`.
-- **Release tag:** `v0.1.0` (annotated tag on the release commit).
+- **Release tag:** `v0.1.1` (latest annotated tag; `v0.1.0` is kept as history).
 - **npm:** not published yet.
 
 ## Repository metadata
@@ -31,9 +31,9 @@ Publication status as of 2026-12-17 (Asia/Shanghai):
    workflow in `.github/workflows/ci.yml` tests both.
 4. Run `npm pack --dry-run` and inspect the payload. The `files` allowlist ships
    `index.js`, `src`, `skills`, `locale`, `docs`, `icon.svg`, the patch, both
-   READMEs, third-party notices, LICENSE and CHANGELOG. As of v0.1.0 the
-   payload was 23 files (about 56 KB packed). Tests, CI and maintenance scripts
-   remain in the repository for contributors.
+   READMEs, third-party notices, LICENSE and CHANGELOG. The payload has 23
+   files (about 56 KB packed). Tests, CI and maintenance scripts remain in the
+   repository for contributors.
 5. Keep the GitHub topics and description aligned with the metadata above. Do
    not claim official DeepSeek endorsement.
 6. Add an entry to `CHANGELOG.md`, commit, tag the version and push the tag.
@@ -89,7 +89,7 @@ example `@<owner>/dsh-writing-humanizer`) and update `package.json`,
 After publishing, verify with:
 
 ```sh
-npm view dsh-writing-humanizer@0.1.0 name version dist.tarball license repository
+npm view dsh-writing-humanizer@0.1.1 name version dist.tarball license repository
 ```
 
 ### Later releases: trusted publishing (OIDC)

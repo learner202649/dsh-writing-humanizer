@@ -1,9 +1,9 @@
 # Reused tools and sources / 复用工具与来源
 
-记录日期：2026-12-17。范围：`dsh-writing-humanizer` v0.1.0 中实际分发、依赖或调用的第三方内容。
+记录日期：2026-12-17。范围：`dsh-writing-humanizer` v0.1.1 中实际分发、依赖或调用的第三方内容。
 
 This file records exactly which third-party work is bundled, depended on, or
-called by `dsh-writing-humanizer` v0.1.0.
+called by `dsh-writing-humanizer` v0.1.1.
 
 ## 1. 实际复用的内容
 
@@ -11,7 +11,7 @@ called by `dsh-writing-humanizer` v0.1.0.
 |---|---|---|---|---|---|
 | `writing-humanizer-zh` 技能 | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | `f4518a8eab97b8bfebc66a89d34320a89bef6930` | MIT，© 2026 歸藏 | `skills/writing-humanizer-zh/SKILL.md`、`LICENSE`、`UPSTREAM.json` | 只替换 YAML front matter（技能名改为 `writing-humanizer-zh`，补 DSH/来源字段）；说明正文逐字保留 |
 | `writing-humanizer-en` 技能 | [blader/humanizer](https://github.com/blader/humanizer) | `a7d8ee075f06e624024beac0d4485b179a5e16ab` | MIT，© 2025 Siqi Chen | `skills/writing-humanizer-en/SKILL.md`、`LICENSE`、`UPSTREAM.json` | 只替换 YAML front matter（技能名改为 `writing-humanizer-en`，补 DSH/来源字段）；说明正文逐字保留 |
-| `writing_audit` 工具 | 本项目原创 | v0.1.0 | MIT | `src/audit.js`、`src/rules.js`、`index.js` | 无第三方代码；规则、扫描、指标和格式化均为原创 |
+| `writing_audit` 工具 | 本项目原创 | v0.1.1 | MIT | `src/audit.js`、`src/rules.js`、`index.js` | 无第三方代码；规则、扫描、指标和格式化均为原创 |
 
 ### 1.1 op7418/Humanizer-zh（中文技能来源）
 

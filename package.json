@@ -1,6 +1,6 @@
 {
   "name": "dsh-writing-humanizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native DeepSeek Harness plugin: Chinese & English writing-humanizer skills plus a local, dependency-free writing audit tool.",
   "homepage": "https://github.com/learner202649/dsh-writing-humanizer#readme",
   "repository": {
@@ -44,7 +44,6 @@
     "ai-slop"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.3",
     "node": ">=20"
   },
   "scripts": {

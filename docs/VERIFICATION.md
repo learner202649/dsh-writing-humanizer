@@ -126,7 +126,8 @@ import in tests.
   `success`.
 - The follow-up commit restores the pure SPDX MIT text in `LICENSE` and
   records this publication; it does not change plugin runtime code. The
-  annotated release tag `v0.1.0` marks the final release commit on `main`.
+  annotated tag `v0.1.0` marks the initial release; `v0.1.1` is the later
+  compatibility update described below.
 
 ## Not visually verified in this environment
 
@@ -149,3 +150,21 @@ import in tests.
 
 - npm publish.
 - Testing on macOS/Linux or on DSH versions other than `0.3.0-rc.3`.
+
+## v0.1.1 compatibility update (2026-12-17)
+
+- `package.json` version moved from `0.1.0` to `0.1.1`.
+- The manifest-level `engines.dsh: "^0.3.0-rc.3"` gate was **removed**. Only
+  `engines.node: ">=20"` remains. DSH `0.3.0-rc.3` is now documented in the
+  READMEs and design notes only as the recommended, tested baseline; it is no
+  longer a machine-enforced requirement of the bundle.
+- `test/package.test.js` now asserts that `engines.dsh` is absent; the test
+  suite still passes 22/22. README, CHANGELOG, design, source and publishing
+  docs were updated accordingly. Upstream skill bodies are unchanged.
+- The locally installed, linked plugin was recomposed after the change
+  (`plugin_manager set_plugin` → `application: applied`, no warnings).
+- A fresh runtime agent call to `writing_audit` after recomposition succeeded
+  on English text and returned `en/ai-vocabulary` (on “delve” and “tapestry”),
+  `en/empty-transition` (“In conclusion”) and `en/chat-residue` (“I hope this
+  helps”), with the advisory output header intact. This confirms the installed
+  plugin remains usable after the manifest change.

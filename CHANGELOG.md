@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-17
+
+### Changed
+
+- Removed the manifest-level `engines.dsh` gate so DSH does not reject other
+  versions solely from a declared range. DSH `0.3.0-rc.3` is now documented
+  only as the recommended, tested baseline.
+- Updated the package test, README files and design/publishing docs to treat
+  the DSH version as guidance rather than a hard requirement.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

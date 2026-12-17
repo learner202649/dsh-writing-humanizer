@@ -10,12 +10,13 @@ function readJson(relativePath) {
   return JSON.parse(readFileSync(new URL(relativePath, root), 'utf8'));
 }
 
-test('package manifest declares a DSH bundle and compatible runtime range', () => {
+test('package manifest declares a DSH bundle without a hard DSH version gate', () => {
   assert.equal(pkg.name, 'dsh-writing-humanizer');
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dependencies, undefined);
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
-  assert.match(pkg.engines.dsh, /^\^0\.3\.0-rc\.3$/);
+  assert.equal(pkg.engines?.dsh, undefined);
+  assert.equal(pkg.engines?.node, '>=20');
   assert.ok(pkg.exports['.']);
   assert.equal(pkg.exports['./audit'], './src/audit.js');
   assert.ok(pkg.exports['./locale/*.json']);

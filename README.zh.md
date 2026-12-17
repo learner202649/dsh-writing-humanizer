@@ -4,7 +4,7 @@
 
 一个原生 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 写作插件：帮你把稿子改得更自然、更像作者本人，而不是更像模板。它通过 DSH 的 **Skills** 注册两个编辑技能（中文、英文），通过 **Tools** 注册一个纯本地的确定性写作筛查工具。
 
-> **状态：** v0.1.0，已在维护者的 Windows 环境、DSH `0.3.0-rc.3` 上实际验证：通过插件管理器安装本地 bundle，两个技能都出现在会话技能目录中，`writing-humanizer-zh` 通过 `skill` 工具成功加载，模型智能体也成功调用了 `writing_audit`。22 项自动化测试全部通过。图标渲染尚未目视验证。源码已发布在 [learner202649/dsh-writing-humanizer](https://github.com/learner202649/dsh-writing-humanizer)，目前还没有 npm 发布。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+> **状态：** v0.1.1，已在维护者的 Windows 环境、DSH `0.3.0-rc.3` 上实际验证：通过插件管理器安装本地 bundle，两个技能都出现在会话技能目录中，`writing-humanizer-zh` 通过 `skill` 工具成功加载，模型智能体也成功调用了 `writing_audit`。22 项自动化测试全部通过。图标渲染尚未目视验证。源码已发布在 [learner202649/dsh-writing-humanizer](https://github.com/learner202649/dsh-writing-humanizer)，目前还没有 npm 发布。详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
 ## 它提供什么
 
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | `writing-humanizer-zh` 中文技能 | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | commit `f4518a8eab97b8bfebc66a89d34320a89bef6930` | MIT © 2026 歸藏 | 复用上游的中文编辑指导。仅替换用于 DSH 注册的 YAML front matter，正文保持原样。 |
 | `writing-humanizer-en` 英文技能 | [blader/humanizer](https://github.com/blader/humanizer) | commit `a7d8ee075f06e624024beac0d4485b179a5e16ab` | MIT © 2025 Siqi Chen | 复用上游的英文编辑指导（v5.0.0）。仅替换 YAML front matter，正文保持原样。 |
-| `writing_audit` 筛查工具 | 本项目原创 | v0.1.0 | MIT | 扫描器、提示词表、指标与报告格式化均为原创；没有复制或依赖其他 humanizer 或 AI 检测器。 |
+| `writing_audit` 筛查工具 | 本项目原创 | v0.1.1 | MIT | 扫描器、提示词表、指标与报告格式化均为原创；没有复制或依赖其他 humanizer 或 AI 检测器。 |
 
 插件运行在 DeepSeek Harness 上，使用其公开的 Skills / Tools API；本仓库不包含 DSH 源码。最初调研提到的其他工具——Stop Slop、harshaneel/humanize、humanizer-pro、Vale、ai-tells、textlint、LanguageTool、dislop、Undetectable AI、StealthGPT、GPTHuman 等——**没有**被打包、设为依赖或调用。上游 Humanizer-zh 文件内的“来源”一节提到 blader/humanizer v3.0.0、Humanizer-zh PR 39、Stop Slop、Wikipedia: Signs of AI writing；这些属于上游鸣谢，并非本插件另外打包的组件。
 
@@ -30,7 +30,7 @@
 
 ## 环境要求
 
-- DeepSeek Harness `0.3.0-rc.3`。清单声明 `^0.3.0-rc.3`，兼容 `0.3.x`。
+- **推荐并已验证：** DeepSeek Harness `0.3.0-rc.3`。这是经过实测的基线，不是硬性门槛：本包刻意不设置 `engines.dsh`，因此 DSH 不会仅因版本声明而拒绝其他版本。其他 DSH 版本可能可用，但尚未测试。
 - Node.js 20+ 只用于本地开发和测试；正常使用由 DSH 自带运行时提供。
 
 ## 安装

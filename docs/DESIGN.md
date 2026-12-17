@@ -158,11 +158,16 @@ samples to guard against obvious over-triggering.
 
 ## Compatibility
 
-Tested with DSH `0.3.0-rc.3` on Windows. `engines.dsh` is `^0.3.0-rc.3`.
-The package relies on the documented Host plugin form, `ctx.skills.registerProvider`,
-`ctx.tools.register` raw ToolDefinition, and locale/icon manifest conventions.
-If a future DSH release changes these APIs, update the `engines.dsh` range only
-after exercising the installed plugin against that release.
+Recommended and tested baseline: DSH `0.3.0-rc.3` on Windows. The package
+deliberately does **not** set `engines.dsh`: that field would make DSH reject
+other versions solely from a declared range, reducing availability. The version
+is therefore documented guidance, not a hard gate.
+
+The package relies on the documented Host plugin form,
+`ctx.skills.registerProvider`, `ctx.tools.register` raw ToolDefinition, and
+locale/icon manifest conventions. Other DSH versions may work but are untested.
+If a future DSH release changes these APIs, verify against that release and
+adapt or document the result rather than adding a version gate by default.
 
 ## Alternatives considered
 
@@ -183,4 +188,4 @@ after exercising the installed plugin against that release.
 - Add screenshot/render verification for the icon in a browser-capable host.
 - Add more localisation languages for the audit messages.
 
-These are intentionally not promised in v0.1.0.
+These are intentionally not promised in v0.1.1.

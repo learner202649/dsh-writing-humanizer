@@ -4,7 +4,7 @@ English | [简体中文](README.zh.md)
 
 A native [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) plugin for editing prose without flattening it. It bundles two carefully scoped editing skills (Chinese and English) and adds one local, deterministic **advisory** style screen. It is built for people who want writing to sound less like a template and more like its author, **not** for chasing an AI-detector score.
 
-> **Status:** v0.1.0, verified in the maintainer environment on DSH `0.3.0-rc.3` (Windows): the local bundle was installed through the plugin manager, both skills appeared in the session catalog, `writing-humanizer-zh` loaded through the `skill` tool, and `writing_audit` was called successfully by a model agent. All 22 automated tests pass. Icon rendering was not visually verified. Source is published at [learner202649/dsh-writing-humanizer](https://github.com/learner202649/dsh-writing-humanizer); there is no npm release yet. Details and limits: [docs/VERIFICATION.md](docs/VERIFICATION.md).
+> **Status:** v0.1.1, verified in the maintainer environment on DSH `0.3.0-rc.3` (Windows): the local bundle was installed through the plugin manager, both skills appeared in the session catalog, `writing-humanizer-zh` loaded through the `skill` tool, and `writing_audit` was called successfully by a model agent. All 22 automated tests pass. Icon rendering was not visually verified. Source is published at [learner202649/dsh-writing-humanizer](https://github.com/learner202649/dsh-writing-humanizer); there is no npm release yet. Details and limits: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## What it adds
 
@@ -22,7 +22,7 @@ The two skills are loaded through DSH's **skills registry**; `writing_audit` is 
 |---|---|---|---|---|
 | `writing-humanizer-zh` | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | commit `f4518a8eab97b8bfebc66a89d34320a89bef6930` | MIT © 2026 歸藏 | Reuses the upstream Chinese editing guidance. Only the YAML front matter was replaced for DSH registration; the instructional body is kept verbatim. |
 | `writing-humanizer-en` | [blader/humanizer](https://github.com/blader/humanizer) | commit `a7d8ee075f06e624024beac0d4485b179a5e16ab` | MIT © 2025 Siqi Chen | Reuses the upstream English editing guidance (v5.0.0). Only the YAML front matter was replaced; the instructional body is kept verbatim. |
-| `writing_audit` | Original work of this repository | v0.1.0 | MIT | The scanner, cue lists, metrics and report formatter are original. They do not copy or depend on another humanizer or AI detector. |
+| `writing_audit` | Original work of this repository | v0.1.1 | MIT | The scanner, cue lists, metrics and report formatter are original. They do not copy or depend on another humanizer or AI detector. |
 
 The plugin runs on DeepSeek Harness and uses its public Skills/Tools APIs; no DSH source code is bundled. Other tools mentioned in the original research — including Stop Slop, harshaneel/humanize, humanizer-pro, Vale, ai-tells, textlint, LanguageTool, dislop, Undetectable AI, StealthGPT and GPTHuman — are **not** bundled, required or called by this plugin. The upstream Humanizer-zh file contains its own credits (blader/humanizer v3.0.0, Humanizer-zh PR 39, Stop Slop, Wikipedia: Signs of AI writing); those are upstream references, not separately vendored components here.
 
@@ -30,7 +30,7 @@ Full source inventory and reuse scope: [docs/SOURCES.md](docs/SOURCES.md). Licen
 
 ## Requirements
 
-- DeepSeek Harness `0.3.0-rc.3` (the manifest declares `^0.3.0-rc.3` so compatible `0.3.x` releases are accepted).
+- **Recommended and tested:** DeepSeek Harness `0.3.0-rc.3`. This is the verified baseline, not a hard gate: the package deliberately sets no `engines.dsh`, so DSH does not reject other versions only because of a declared range. Other DSH versions may work but are untested.
 - Node.js 20+ only for local development and tests. DSH provides its own runtime for normal use.
 
 ## Install
